@@ -4,42 +4,20 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../core/widgets/custom_app_bar.dart';
 import '../controller/leave_controller.dart';
 import 'widgets/leave_form_bottom_sheet.dart';
-import 'widgets/leave_history_card.dart'; // Ensure correct mapping file import path matches project structure
+import 'widgets/leave_history_card.dart';
+import 'widgets/leave_history_shimmer.dart'; // Import path for the shimmer file
 
 class LeaveView extends GetView<LeaveController> {
   const LeaveView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // Upcoming GET API mock data placeholder template array strings
-    final mockLeaveHistory = [
-      {
-        "title": "Medical Leave",
-        "date_range": "Jun 20, 2026",
-        "reason": "Fever and doctor advised rest",
-        "status": "Pending",
-      },
-      {
-        "title": "Casual Leave",
-        "date_range": "May 12, 2026 - May 14, 2026",
-        "reason": "Family function attendance",
-        "status": "Approved",
-      },
-      {
-        "title": "Medical Leave",
-        "date_range": "Mar 04, 2026",
-        "reason": "Routine checkup appointment",
-        "status": "Rejected",
-      },
-    ];
-
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: const CustomAppBar(
         title: "Leave Management",
         showBackButton: true,
       ),
-      // Fixed bottom persistent premium corporate button action frame
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -70,7 +48,6 @@ class LeaveView extends GetView<LeaveController> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // --- SECTION 1: FILTER CLASSIFICATION CHIPS ---
             _buildSectionTitle("FILTER RECORDS"),
             const SizedBox(height: 10),
             Row(
@@ -84,10 +61,16 @@ class LeaveView extends GetView<LeaveController> {
             ),
             const SizedBox(height: 24),
 
-            // --- SECTION 2: CLEAN LOGS LIST VIEW ---
             _buildSectionTitle("LEAVE APPLICATION HISTORY"),
             const SizedBox(height: 12),
-            LeaveHistoryList(records: mockLeaveHistory),
+
+            // --- REACTIVE STATE EVALUATION TREE ---
+            Obx(() {
+              if (controller.isHistoryLoading.value) {
+                return const LeaveHistoryShimmer();
+              }
+              return LeaveHistoryList(records: controller.leaveList);
+            }),
           ],
         ),
       ),
@@ -96,20 +79,15 @@ class LeaveView extends GetView<LeaveController> {
 
   void _openApplyLeaveBottomSheet(BuildContext context) {
     Get.bottomSheet(
-      LeaveFormBottomSheet(controller: controller,),
-      isScrollControlled: true, // Crucial parameter allows text input viewport expansion without overflow bugs
+      LeaveFormBottomSheet(controller: controller),
+      isScrollControlled: true,
     );
   }
 
   Widget _buildSectionTitle(String title) {
     return Text(
       title,
-      style: const TextStyle(
-        color: AppColors.textSecondary,
-        fontSize: 11,
-        fontWeight: FontWeight.w800,
-        letterSpacing: 0.8,
-      ),
+      style: const TextStyle(color: AppColors.textSecondary, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 0.8),
     );
   }
 
@@ -123,11 +101,7 @@ class LeaveView extends GetView<LeaveController> {
       ),
       child: Text(
         label,
-        style: TextStyle(
-          color: isSelected ? Colors.white : AppColors.textSecondary,
-          fontSize: 12,
-          fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
-        ),
+        style: TextStyle(color: isSelected ? Colors.white : AppColors.textSecondary, fontSize: 12, fontWeight: FontWeight.bold),
       ),
     );
   }

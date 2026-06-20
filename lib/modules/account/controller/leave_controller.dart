@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/widgets/app_snackbar.dart';
+import '../models/leaves_model.dart';
 import '../services/leave_services.dart';
 
 class LeaveController extends GetxController {
@@ -15,6 +16,9 @@ class LeaveController extends GetxController {
   // Reactive date variables
   final startDate = Rxn<DateTime>();
   final endDate = Rxn<DateTime>();
+
+  final leaveList = <LeavesData>[].obs;
+  final isHistoryLoading = false.obs;
 
   // NEW: Reactive Leave Type configuration mapping integers to options
   final selectedLeaveType = 1.obs;
@@ -34,6 +38,30 @@ class LeaveController extends GetxController {
     super.onInit();
     // Default initial title matches the first select choice
     titleController.text = leaveTypes.first["name"];
+
+    fetchLeaveList();
+  }
+
+
+  Future<void> fetchLeaveList() async {
+    try {
+      isHistoryLoading.value = true;
+
+      // Invoking your static repository target model mapping pipeline
+      final modelResult = await LeaveService.getLeaveList();
+
+      if (modelResult.status == true && modelResult.data?.data != null) {
+        leaveList.assignAll(modelResult.data!.data!);
+      }
+    } catch (e) {
+      AppSnackbar.show(
+        title: "Fetch Error",
+        message: e.toString(),
+        type: SnackbarType.error,
+      );
+    } finally {
+      isHistoryLoading.value = false;
+    }
   }
 
   void changeLeaveType(int? value) {
@@ -100,6 +128,16 @@ class LeaveController extends GetxController {
         leaveType: selectedLeaveType.value, // Now passing live dynamic ID integer parameter
         leaveReason: reasonController.text.trim(),
       );
+
+      // 2. Close the form bottom sheet immediately upon network success
+      Get.back();
+
+      // 3. INDUSTRY STANDARD TIMING: Await sheet transition animation closure frame (250-300ms)
+      // This prevents the main layout list from simultaneously shimmering while the sheet is sliding down.
+      await Future.delayed(const Duration(milliseconds: 300));
+
+      // 4. Trigger the background fetch query
+      await fetchLeaveList();
 
       AppSnackbar.show(
         title: "Success",

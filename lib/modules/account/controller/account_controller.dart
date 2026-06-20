@@ -26,6 +26,7 @@ class AccountController extends GetxController {
       profile.value = await AccountService.getProfile();
     } catch (e) {
       AppSnackbar.show(message: e.toString(), type: SnackbarType.error);
+      print('the profile error is ${e.toString()}');
     } finally {
       isLoading.value = false;
     }

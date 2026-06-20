@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../model/attendance_history_model.dart';
+import '../../model/attendance_history_demo_model.dart';
 
 class WeeklyTimelineCalendar extends StatelessWidget {
   final List<WeeklyLogDay> days;
