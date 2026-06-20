@@ -15,7 +15,7 @@ class AttendanceButton extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: AppColors.primary.withOpacity(0.3),
-            blurRadius: 20,
+            blurRadius: 21,
             offset: const Offset(0, 10),
           )
         ],
