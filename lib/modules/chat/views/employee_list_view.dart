@@ -3,8 +3,8 @@ import 'package:get/get.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../core/widgets/custom_app_bar.dart';
 
-class ChatView extends StatelessWidget {
-  const ChatView({super.key});
+class EmployeeListView extends StatelessWidget {
+  const EmployeeListView({super.key});
 
   @override
   Widget build(BuildContext context) {

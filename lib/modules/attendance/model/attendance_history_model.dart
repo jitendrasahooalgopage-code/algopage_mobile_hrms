@@ -4,13 +4,19 @@ class AttendanceHistoryModel {
   AttendanceHistoryData? data;
   String? timestamp;
 
-  AttendanceHistoryModel(
-      {this.success, this.message, this.data, this.timestamp});
+  AttendanceHistoryModel({
+    this.success,
+    this.message,
+    this.data,
+    this.timestamp,
+  });
 
   AttendanceHistoryModel.fromJson(Map<String, dynamic> json) {
     success = json['success'];
     message = json['message'];
-    data = json['data'] != null ? new AttendanceHistoryData.fromJson(json['data']) : null;
+    data = json['data'] != null
+        ? new AttendanceHistoryData.fromJson(json['data'])
+        : null;
     timestamp = json['timestamp'];
   }
 
@@ -32,13 +38,20 @@ class AttendanceHistoryData {
   List<Records>? records;
   Pagination? pagination;
 
-  AttendanceHistoryData({this.filters, this.summary, this.records, this.pagination});
+  AttendanceHistoryData({
+    this.filters,
+    this.summary,
+    this.records,
+    this.pagination,
+  });
 
   AttendanceHistoryData.fromJson(Map<String, dynamic> json) {
-    filters =
-    json['filters'] != null ? new Filters.fromJson(json['filters']) : null;
-    summary =
-    json['summary'] != null ? new Summary.fromJson(json['summary']) : null;
+    filters = json['filters'] != null
+        ? new Filters.fromJson(json['filters'])
+        : null;
+    summary = json['summary'] != null
+        ? new Summary.fromJson(json['summary'])
+        : null;
     if (json['records'] != null) {
       records = <Records>[];
       json['records'].forEach((v) {
@@ -104,10 +117,7 @@ class DateRange {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'from': from,
-      'to': to,
-    };
+    return {'from': from, 'to': to};
   }
 }
 
@@ -146,18 +156,19 @@ class Records {
   Device? device;
   String? ipAddress;
 
-  Records(
-      {this.logId,
-        this.status,
-        this.checkinAt,
-        this.checkoutAt,
-        this.sessionDuration,
-        this.checkinStatus,
-        this.checkoutStatus,
-        this.checkinLocation,
-        this.checkoutLocation,
-        this.device,
-        this.ipAddress});
+  Records({
+    this.logId,
+    this.status,
+    this.checkinAt,
+    this.checkoutAt,
+    this.sessionDuration,
+    this.checkinStatus,
+    this.checkoutStatus,
+    this.checkinLocation,
+    this.checkoutLocation,
+    this.device,
+    this.ipAddress,
+  });
 
   Records.fromJson(Map<String, dynamic> json) {
     logId = json['log_id'];
@@ -173,8 +184,9 @@ class Records {
     checkoutLocation = json['checkout_location'] != null
         ? new CheckinLocation.fromJson(json['checkout_location'])
         : null;
-    device =
-    json['device'] != null ? new Device.fromJson(json['device']) : null;
+    device = json['device'] != null
+        ? new Device.fromJson(json['device'])
+        : null;
     ipAddress = json['ip_address'];
   }
 
@@ -252,12 +264,13 @@ class Pagination {
   int? lastPage;
   bool? hasMore;
 
-  Pagination(
-      {this.currentPage,
-        this.perPage,
-        this.total,
-        this.lastPage,
-        this.hasMore});
+  Pagination({
+    this.currentPage,
+    this.perPage,
+    this.total,
+    this.lastPage,
+    this.hasMore,
+  });
 
   Pagination.fromJson(Map<String, dynamic> json) {
     currentPage = json['current_page'];

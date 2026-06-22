@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../core/services/push_notification_service.dart';
 import '../../../core/storage/storage_service.dart';
 import '../../../core/widgets/app_snackbar.dart';
 import '../../../routes/app_routes.dart';
@@ -35,6 +36,12 @@ class LoginController extends GetxController {
 
         await StorageService.saveToken(data["token"]);
         await StorageService.saveUser(data["user"]);
+
+        final fcmToken = await NotificationService().getDeviceToken();
+
+        if (fcmToken != null) {
+          await NotificationService().sendTokenToServer(token: fcmToken);
+        }
 
         Get.offAllNamed(AppRoutes.bottomNav);
 

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../core/theme/app_colors.dart';
-import '../../chat/views/chat_view.dart';
+import '../../chat/views/employee_list_view.dart';
 import '../../home/views/home_view.dart';
 import '../controller/bottom_nav_controller.dart';
 
@@ -16,7 +16,7 @@ class BottomNavView extends GetView<BottomNavController> {
     final pages = [
       const HomeView(),
       const AttendanceView(), // Attendance
-      const ChatView(), // Leave
+      const EmployeeListView(), // Leave
       const AccountView(), // Salary
     ];
 

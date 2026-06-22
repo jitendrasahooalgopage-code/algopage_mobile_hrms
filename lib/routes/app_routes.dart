@@ -6,5 +6,4 @@ abstract class AppRoutes {
       '/location-permission';
   static const NOTIFICATION = '/notification';
   static const LEAVE = "/leave";
-
 }

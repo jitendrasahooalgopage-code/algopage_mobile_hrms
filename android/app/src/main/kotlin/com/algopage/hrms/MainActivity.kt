@@ -1,4 +1,4 @@
-package com.example.algopage_hrms
+package com.algopage.hrms
 
 import io.flutter.embedding.android.FlutterActivity
 

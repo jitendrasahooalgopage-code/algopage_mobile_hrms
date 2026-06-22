@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "666761900057",
+    "project_id": "algopage-9e2a3",
+    "storage_bucket": "algopage-9e2a3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:666761900057:android:d6b2d2cc68fdf3a5ddba88",
+        "android_client_info": {
+          "package_name": "com.algopage.hrms"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCn-yMEMbyYx5e-B1RlBnTM4106Q_kmXCs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

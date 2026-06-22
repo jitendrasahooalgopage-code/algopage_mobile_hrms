@@ -1,6 +1,8 @@
 import 'package:algopage_hrms/modules/splash/services/check_auth_status.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../core/services/push_notification_service.dart';
 import '../../../routes/app_routes.dart';
 
 class SplashController extends GetxController {
@@ -23,11 +25,15 @@ class SplashController extends GetxController {
     _navigate();
   }
 
-  void _navigate() {
-    Get.offAllNamed(
-      CheckAuthStatus.isLoggedIn
-          ? AppRoutes.bottomNav
-          : AppRoutes.LOCATION_PERMISSION,
-    );
+  Future<void> _navigate() async {
+    if (CheckAuthStatus.isLoggedIn) {
+      await Get.offAllNamed(AppRoutes.bottomNav);
+
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        NotificationService().handleInitialNotification();
+      });
+    } else {
+      Get.offAllNamed(AppRoutes.LOCATION_PERMISSION);
+    }
   }
 }
